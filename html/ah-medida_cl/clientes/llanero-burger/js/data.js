@@ -45,14 +45,8 @@ window.SEED = (function () {
 
   const products = [
     { id: 16, name: 'Pepito Navideño', category: 'pepitos', price: 10, offerPrice: null, stock: 30, featured: true,
-      description: 'Edición de Navidad: pan largo relleno de carne, pollo y lomito, maíz, aguacate, papitas y salsa de la casa por encima.',
+      description: 'Edición de Navidad: pan largo bien cargado de carne, pollo y lomito, maíz, aguacate, queso, papitas y salsa de la casa. ¡Pura mermelada!',
       images: [L('pepito-navideno.jpg'), L('pepito-salsa.jpg'), L('pepito-queso.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
-    { id: 17, name: 'Pepito Llanero', category: 'pepitos', price: 8.49, offerPrice: null, stock: 30, featured: true,
-      description: 'Pan largo con carne mechada a la plancha, ensalada, papitas rayadas y salsas de la casa.',
-      images: [L('pepito-salsa.jpg'), L('pepito-navideno.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
-    { id: 18, name: 'Pepito Full Queso', category: 'pepitos', price: 8.99, offerPrice: 7.99, stock: 20, featured: true,
-      description: 'Pepito de carne cubierto de queso cheddar rallado de punta a punta.',
-      images: [L('pepito-queso.jpg'), L('pepito-salsa.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
     { id: 1, name: 'La Triple', category: 'hamburguesas', price: 7.99, offerPrice: null, stock: 24, featured: true,
       description: 'Tres carnes smash, queso fundido, tocineta crujiente, huevo y cebolla caramelizada en pan de la casa con pimienta.',
       images: [I('triple.jpg'), I('triple-cheese.jpg'), I('hero.jpg')], sizes: burgerSizes, combos: comboBurger, adicionales: salsas, extras: extrasBurger },
