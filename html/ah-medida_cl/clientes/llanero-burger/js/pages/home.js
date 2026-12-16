@@ -21,6 +21,7 @@ Pages.home = {
       <span class="ln">${split('Llanero')}</span>
       <span class="ln"><span class="text-gold">${split('Burger')}</span></span>
     </h1>
+    <p class="hero-fade script text-4xl md:text-5xl text-mayo mt-2">¡Pura mermelada!</p>
     <div class="mt-6 flex flex-col md:flex-row md:items-end gap-6 md:gap-12">
       <p class="hero-fade max-w-md text-lg text-mayo/80">Sabor llanero en cada mordida: pepitos gigantes bien cargados, hamburguesas y combos. Esta temporada llega el Pepito navideño. Eliges tamaño, combo, adicionales y extras, y lo preparamos al momento.</p>
       <div class="hero-fade flex flex-wrap gap-3">
@@ -36,7 +37,7 @@ Pages.home = {
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
-  ${Array(2).fill(['Pepito navideño', 'Pepitos gigantes', 'Hamburguesas', 'Combos para compartir', 'Desde 1993']).map(a => `<span>${a.join('</span><span>')}</span>`).join('')}
+  ${Array(2).fill(['Pura mermelada', 'Pepito navideño', 'Pepitos gigantes', 'Hamburguesas', 'Combos para compartir', 'Desde 1993']).map(a => `<span>${a.join('</span><span>')}</span>`).join('')}
 </div></div>
 
 <section class="spin-sec" id="spin">

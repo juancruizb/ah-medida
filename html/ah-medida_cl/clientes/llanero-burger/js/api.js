@@ -6,7 +6,7 @@
    Los datos viven en localStorage (clave DB_KEY) y se siembran con SEED.
    ===================================================================== */
 window.API = (function () {
-  const DB_KEY = 'llb_db_v2';
+  const DB_KEY = 'llb_db_v3';
   const TOKEN_KEY = 'llb_token';
   const LATENCY = 180;
   const mem = {};

@@ -44,7 +44,7 @@ window.SEED = (function () {
   ];
 
   const products = [
-    { id: 16, name: 'Pepito Navideño', category: 'pepitos', price: 9.99, offerPrice: null, stock: 30, featured: true,
+    { id: 16, name: 'Pepito Navideño', category: 'pepitos', price: 10, offerPrice: null, stock: 30, featured: true,
       description: 'Edición de Navidad: pan largo relleno de carne, pollo y lomito, maíz, aguacate, papitas y salsa de la casa por encima.',
       images: [L('pepito-navideno.jpg'), L('pepito-salsa.jpg'), L('pepito-queso.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
     { id: 17, name: 'Pepito Llanero', category: 'pepitos', price: 8.49, offerPrice: null, stock: 30, featured: true,
