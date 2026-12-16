@@ -4,7 +4,7 @@ Pages.home = {
   async render() {
     const { esc, money } = UI;
     const [featured, offers, cats] = await Promise.all([API.get('/api/products/?featured=1'), API.get('/api/products/?offer=1'), API.get('/api/categories/')]);
-    const triple = featured.find(p => p.id === 1) || featured[0];
+    const triple = featured.find(p => p.id === 16) || featured[0];
     const split = s => [...s].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
     const steps = [
       ['01', 'Elige el tamaño', 'Sencilla, doble o triple. En pollo, 6, 10 o 14 piezas. Tú decides cuánta hambre tienes.'],
@@ -14,15 +14,15 @@ Pages.home = {
     ];
     return `
 <section class="hero" id="hero">
-  <div class="hero-img" aria-hidden="true"><img src="../../assets/img/hero.jpg" alt="" id="hero-img"></div>
+  <div class="hero-img" aria-hidden="true"><img src="assets/img/pepito-navideno.jpg" alt="" id="hero-img"></div>
   <div class="wrap relative z-10 pb-10 md:pb-16 pt-28">
-    <p class="eyebrow hero-fade">Llanero Burger · Hamburguesas, pollo y combos</p>
+    <p class="eyebrow hero-fade">Desde 1993 · Pepitos, hamburguesas y combos</p>
     <h1 class="hero-title mt-3" aria-label="Llanero Burger">
       <span class="ln">${split('Llanero')}</span>
       <span class="ln"><span class="text-gold">${split('Burger')}</span></span>
     </h1>
     <div class="mt-6 flex flex-col md:flex-row md:items-end gap-6 md:gap-12">
-      <p class="hero-fade max-w-md text-lg text-mayo/80">Sabor llanero en cada mordida: pan de la casa, carne smash y pollo crujiente. Eliges tamaño, combo, adicionales y extras, y lo preparamos al momento.</p>
+      <p class="hero-fade max-w-md text-lg text-mayo/80">Sabor llanero en cada mordida: pepitos gigantes bien cargados, hamburguesas y combos. Esta temporada llega el Pepito navideño. Eliges tamaño, combo, adicionales y extras, y lo preparamos al momento.</p>
       <div class="hero-fade flex flex-wrap gap-3">
         <a href="#producto-${triple.id}" class="btn magnetic">Pedir ${esc(triple.name)} <span class="arrow">→</span></a>
         <a href="#tienda" class="btn btn-ghost magnetic">Ver el menú</a>
@@ -36,7 +36,7 @@ Pages.home = {
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
-  ${Array(2).fill(['Smash burgers', 'Pollo crujiente', 'Perros con queso', 'Combos para compartir', 'Delivery en Caracas']).map(a => `<span>${a.join('</span><span>')}</span>`).join('')}
+  ${Array(2).fill(['Pepito navideño', 'Pepitos gigantes', 'Hamburguesas', 'Combos para compartir', 'Desde 1993']).map(a => `<span>${a.join('</span><span>')}</span>`).join('')}
 </div></div>
 
 <section class="spin-sec" id="spin">

@@ -4,7 +4,7 @@
 /* Llanero Burger (copia de ah-medida_cl) — estilos base (Tailwind cubre utilidades; aquí van componentes) */
 :root{
   --ink:#0b0b0c; --coal:#141416; --smoke:#1d1d21; --line:#2a2a30;
-  --mayo:#f5efe3; --gold:#ffc21a; --ember:#ff7a1a; --ketchup:#e2412b;
+  --mayo:#f5efe3; --gold:#ee3616; --ember:#ff7a1a; --ketchup:#e2412b;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:dark;
 }
@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 .btn{--bg:var(--gold);--fg:var(--ink);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--bg);color:var(--fg);font-weight:800;font-size:16px;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s;cursor:pointer;border:0;white-space:nowrap}
 .btn::before{content:"";position:absolute;inset:0;background:var(--mayo);transform:translateY(101%);transition:transform .35s var(--ease);z-index:-1;border-radius:inherit}
 .btn:hover::before{transform:translateY(0)}
-.btn:hover{box-shadow:0 10px 30px -10px rgba(255,194,26,.6)}
+.btn:hover{box-shadow:0 10px 30px -10px rgba(238,54,22,.6)}
 .btn:active{transform:scale(.96)}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .btn-ghost{--bg:transparent;--fg:var(--mayo);border:1.5px solid rgba(245,239,227,.3)}
@@ -62,7 +62,7 @@ img{display:block;max-width:100%}
 .field{display:grid;gap:6px}
 .field label{font-weight:600;font-size:14px;color:rgba(245,239,227,.8)}
 .input{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;background:var(--coal);border:1.5px solid var(--line);color:var(--mayo);font-size:16px;transition:border-color .2s,box-shadow .2s}
-.input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,194,26,.15)}
+.input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(238,54,22,.15)}
 .input.invalid{border-color:var(--ketchup)}
 .err{color:#ff8a78;font-size:13px;min-height:1em}
 select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23f5efe3' stroke-width='2'%3E%3Cpath d='M2 5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
@@ -77,7 +77,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;heigh
 .card:hover .media img{transform:scale(1.07)}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
 .badge-offer{background:var(--ketchup);color:#fff}
-.badge-low{background:rgba(255,194,26,.15);color:var(--gold)}
+.badge-low{background:rgba(238,54,22,.15);color:var(--gold)}
 .badge-out{background:#333;color:#bbb}
 .price{font-family:Anton,Impact,sans-serif;letter-spacing:.01em}
 .old{text-decoration:line-through;color:rgba(245,239,227,.45);font-size:.8em;margin-left:8px}
@@ -85,7 +85,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;heigh
 .add-fab:hover{transform:rotate(90deg) scale(1.08)}
 
 /* Landing */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:radial-gradient(60% 55% at 70% 55%,rgba(255,150,20,.22),transparent 70%),var(--ink)}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:radial-gradient(60% 55% at 70% 55%,rgba(238,54,22,.22),transparent 70%),var(--ink)}
 .hero-img{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-end}
 .hero-img img{height:100%;width:100%;object-fit:cover;object-position:60% 30%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
 .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.6) 40%,rgba(11,11,12,0) 70%),linear-gradient(0deg,var(--ink) 0%,transparent 35%)}
@@ -111,7 +111,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;heigh
 .spin-stage{position:relative;height:100svh;overflow:hidden}
 .spin-dish{position:absolute;width:clamp(260px,42vw,560px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;will-change:transform}
 .spin-dish img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 14px rgba(255,255,255,.04),0 0 0 30px rgba(255,255,255,.02),0 60px 120px -30px rgba(255,140,0,.35)}
-.spin-ring{position:absolute;inset:-8%;border-radius:50%;border:1.5px dashed rgba(255,194,26,.35)}
+.spin-ring{position:absolute;inset:-8%;border-radius:50%;border:1.5px dashed rgba(238,54,22,.35)}
 .spin-step{position:absolute;max-width:min(440px,86vw);opacity:0}
 .spin-step .num{font-family:Anton,Impact,sans-serif;font-size:clamp(70px,9vw,130px);line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
 .spin-progress{position:absolute;left:clamp(16px,4vw,40px);bottom:32px;display:flex;gap:8px}
@@ -139,7 +139,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;heigh
 .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--coal);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
 .opt:hover{border-color:#4a4a52}
 .opt:active{transform:scale(.99)}
-.opt:has(input:checked){border-color:var(--gold);background:rgba(255,194,26,.07)}
+.opt:has(input:checked){border-color:var(--gold);background:rgba(238,54,22,.07)}
 .opt input{flex:none}
 .qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--coal)}
 .qty button{width:44px;height:44px;display:grid;place-items:center;font-size:20px;font-weight:700;border-radius:50%}
@@ -153,7 +153,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;heigh
 .tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}
 .status{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.st-pendiente{background:rgba(255,194,26,.15);color:var(--gold)}
+.st-pendiente{background:rgba(238,54,22,.15);color:var(--gold)}
 .st-enviado{background:rgba(90,160,255,.15);color:#8cbcff}
 .st-entregado{background:rgba(80,200,120,.15);color:#7ddc9c}
 .tab{min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;color:rgba(245,239,227,.7)}
