@@ -49,7 +49,7 @@ window.SEED = (function () {
       images: [L('pepito-navideno.jpg'), L('pepito-salsa.jpg'), L('pepito-queso.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
     { id: 19, name: 'La 4.99$', category: 'hamburguesas', price: 4.99, offerPrice: null, stock: 30, featured: true,
       description: 'Hamburguesa con chuleta, pollo, jamón, huevo, queso amarillo, aguacate y queso fundido, acompañada de papitas. ¡Pura mermelada!',
-      images: [L('la-499-cerca.jpg'), L('la-499.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
+      images: [L('la-499-cerca.jpg'), L('la-499-preparando.jpg'), L('la-499.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
     { id: 1, name: 'La Triple', category: 'hamburguesas', price: 7.99, offerPrice: null, stock: 24, featured: true,
       description: 'Tres carnes smash, queso fundido, tocineta crujiente, huevo y cebolla caramelizada en pan de la casa con pimienta.',
       images: [I('triple.jpg'), I('triple-cheese.jpg'), I('hero.jpg')], sizes: burgerSizes, combos: comboBurger, adicionales: salsas, extras: extrasBurger },
