@@ -47,6 +47,9 @@ window.SEED = (function () {
     { id: 16, name: 'Pepito Navideño', category: 'pepitos', price: 10, offerPrice: null, stock: 30, featured: true,
       description: 'Edición de Navidad: pan largo bien cargado de carne, pollo y lomito, maíz, aguacate, queso, papitas y salsa de la casa. ¡Pura mermelada!',
       images: [L('pepito-navideno.jpg'), L('pepito-salsa.jpg'), L('pepito-queso.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
+    { id: 19, name: 'La 4.99$', category: 'hamburguesas', price: 4.99, offerPrice: null, stock: 30, featured: true,
+      description: 'Hamburguesa con chuleta, pollo, jamón, huevo, queso amarillo, aguacate y queso fundido, acompañada de papitas. ¡Pura mermelada!',
+      images: [L('la-499-cerca.jpg'), L('la-499.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
     { id: 1, name: 'La Triple', category: 'hamburguesas', price: 7.99, offerPrice: null, stock: 24, featured: true,
       description: 'Tres carnes smash, queso fundido, tocineta crujiente, huevo y cebolla caramelizada en pan de la casa con pimienta.',
       images: [I('triple.jpg'), I('triple-cheese.jpg'), I('hero.jpg')], sizes: burgerSizes, combos: comboBurger, adicionales: salsas, extras: extrasBurger },
@@ -128,6 +131,6 @@ window.SEED = (function () {
       subtotal: 12, delivery: 0, total: 12 }
   ];
 
-  return { categories, products, users, orders, nextOrder: 1041, nextProduct: 19, nextUser: 3,
+  return { categories, products, users, orders, nextOrder: 1041, nextProduct: 20, nextUser: 3,
     images: ['triple.jpg', 'triple-cheese.jpg', 'hero.jpg', 'combo-pollo.jpg', 'pollo.jpg', 'papas.jpg', 'ensalada.jpg', 'salsas.jpg', 'refresco7.jpg', 'mixto.jpg', 'hotdog.jpg', 'sandwich.jpg', 'golden.jpg'].map(I) };
 })();
