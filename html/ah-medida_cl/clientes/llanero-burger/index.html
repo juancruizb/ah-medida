@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llanero Burger</title>
+<meta name="claude:search" content="Página del cliente Llanero Burger dentro de ah-medida. Tienda online de comida rápida con hamburguesas, pollo frito, perros calientes y combos. Tiene una portada oscura animada, catálogo con filtros, carrito, checkout, cuentas de cliente con historial de pedidos y un panel de administración. Usa datos de muestra guardados en el navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+<script src="../../vendor/tailwindcss-browser.js"></script>
+<style type="text/tailwindcss">
+@theme {
+  --color-ink:#0b0b0c; --color-coal:#141416; --color-smoke:#1d1d21; --color-line:#2a2a30;
+  --color-mayo:#f5efe3; --color-gold:#ffc21a; --color-ember:#ff7a1a; --color-ketchup:#e2412b;
+  --font-display:Anton,Impact,sans-serif; --font-sans:Inter,system-ui,sans-serif; --font-script:Yellowtail,cursive;
+}
+</style>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-ink text-mayo font-sans antialiased">
+
+<a href="#main" class="skip">Saltar al contenido</a>
+
+<header id="topbar" class="topbar">
+  <div class="wrap flex items-center justify-between h-16 md:h-20 gap-4">
+    <a href="#inicio" class="logo" aria-label="Llanero Burger, inicio">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="font-display text-2xl tracking-wide">Llanero <span class="text-gold">Burger</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-1" aria-label="Principal">
+      <a href="#inicio" class="nav-link" data-nav="inicio">Inicio</a>
+      <a href="#tienda" class="nav-link" data-nav="tienda">Tienda</a>
+      <a href="#tienda" class="nav-link" data-nav="ofertas" data-offer="1">Ofertas</a>
+      <a href="#cuenta" class="nav-link" data-nav="cuenta">Mis pedidos</a>
+      <a href="#admin" class="nav-link hidden" data-nav="admin" id="nav-admin">Admin</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#login" id="user-btn" class="icon-btn" aria-label="Iniciar sesión">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span id="user-label" class="hidden lg:inline text-sm font-semibold">Entrar</span>
+      </a>
+      <a href="#carrito" id="cart-btn" class="icon-btn cart-btn" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+      <button id="menu-btn" class="icon-btn md:hidden" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav md:hidden" aria-label="Móvil" hidden>
+    <a href="#inicio">Inicio</a><a href="#tienda">Tienda</a><a href="#tienda" data-offer="1">Ofertas</a><a href="#cuenta">Mis pedidos</a><a href="#admin" id="mnav-admin" class="hidden">Admin</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="view" class="view">
+    <section class="min-h-screen grid place-items-center"><p class="font-display text-5xl text-gold">Llanero Burger</p></section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap grid gap-10 md:grid-cols-4 py-16">
+    <div class="md:col-span-2">
+      <p class="font-display text-5xl md:text-6xl leading-none">Llanero <span class="text-gold">Burger</span></p>
+      <p class="mt-4 max-w-md text-mayo/70">Hamburguesas con sabor llanero, pollo y combos que se arman a tu gusto. Pides, eliges tamaño, adicionales y extras, y te lo llevamos.</p>
+      <a href="../../index.html" class="foot-a mt-6">← Volver a ah-medida</a>
+    </div>
+    <div>
+      <p class="foot-h">Tienda</p>
+      <a href="#tienda" class="foot-a">Catálogo</a><a href="#tienda" data-offer="1" class="foot-a">Ofertas</a><a href="#carrito" class="foot-a">Carrito</a>
+    </div>
+    <div>
+      <p class="foot-h">Cuenta</p>
+      <a href="#login" class="foot-a">Iniciar sesión</a><a href="#registro" class="foot-a">Crear cuenta</a><a href="#cuenta" class="foot-a">Mis pedidos</a>
+    </div>
+  </div>
+  <div class="wrap border-t border-line py-6 text-sm text-mayo/50 flex flex-wrap gap-2 justify-between">
+    <span>Página de cliente en ah-medida. Demo solo frontend: los datos son de muestra y se guardan en este navegador.</span>
+    <button id="reset-demo" class="underline hover:text-gold">Restablecer datos de muestra</button>
+  </div>
+</footer>
+
+<div id="curtain" class="curtain" aria-hidden="true"><span class="font-display">Llanero <span class="text-ink/60">Burger</span></span></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<script src="../../vendor/gsap.min.js"></script>
+<script src="../../vendor/ScrollTrigger.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/shop.js"></script>
+<script src="js/pages/cart.js"></script>
+<script src="js/pages/account.js"></script>
+<script src="js/pages/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -37,3 +37,8 @@ http://localhost:16001/index.html
   cambiando el número al final del comando.
 - `ah-medida_cl` tiene dependencias propias en `vendor/` (GSAP y Tailwind), por lo que debe
   servirse desde su propia carpeta y no desde `html/` directamente.
+
+## Páginas de clientes
+
+- **Llanero Burger**: con el servidor de `ah-medida_cl` levantado, abrir
+  `http://localhost:16001/clientes/llanero-burger/index.html` (o la pestaña "Llanero Burger" del menú).
