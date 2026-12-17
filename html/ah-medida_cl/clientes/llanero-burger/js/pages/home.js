@@ -14,7 +14,7 @@ Pages.home = {
     ];
     return `
 <section class="hero" id="hero">
-  <div class="hero-img" aria-hidden="true"><img src="assets/img/pepito-navideno.jpg" alt="" id="hero-img"></div>
+  <div class="hero-img" aria-hidden="true"><video id="hero-img" src="../../assets/media/parrillera.mp4" poster="assets/img/pepito-navideno.jpg" muted loop playsinline preload="metadata"></video></div>
   <div class="wrap relative z-10 pb-10 md:pb-16 pt-28">
     <p class="eyebrow hero-fade">Desde 1993 · Pepitos, hamburguesas y combos</p>
     <h1 class="hero-title mt-3" aria-label="Llanero Burger">
@@ -115,6 +115,11 @@ Pages.home = {
       else { const st = ScrollTrigger.getById('hgal'); if (st) { const max = track.scrollWidth - innerWidth; const per = (st.end - st.start) / max; window.scrollTo({ top: window.scrollY + dir * w * per, behavior: 'smooth' }); } }
     }));
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') UI.$(`[data-g="${e.key === 'ArrowRight' ? 1 : -1}"]`, el).click(); });
+
+    // Video del inicio: sin sonido y en bucle; con "reducir movimiento" queda la foto de portada
+    const video = UI.$('#hero-img', el);
+    video.muted = true; // el atributo no siempre basta cuando el HTML se inserta por JS
+    if (!UI.reduced()) video.play().catch(() => {}); // si el navegador lo bloquea, queda la portada
 
     mm.add({ motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)', desk: '(min-width: 768px)' }, ctx => {
       const { motion, desk } = ctx.conditions;
