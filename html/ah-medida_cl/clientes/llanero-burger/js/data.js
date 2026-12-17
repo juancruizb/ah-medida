@@ -44,7 +44,7 @@ window.SEED = (function () {
   ];
 
   const products = [
-    { id: 16, name: 'Pepito Navideño', category: 'pepitos', price: 10, offerPrice: null, stock: 30, featured: true,
+    { id: 16, name: 'Pepito Navideño', category: 'pepitos', price: 12, offerPrice: null, stock: 30, featured: true,
       description: 'Edición de Navidad: pan largo bien cargado de carne, pollo y lomito, maíz, aguacate, queso, papitas y salsa de la casa. ¡Pura mermelada!',
       images: [L('pepito-navideno.jpg'), L('pepito-salsa.jpg'), L('pepito-queso.jpg')], sizes: [], combos: comboBurger, adicionales: salsas, extras: extrasBurger },
     { id: 19, name: 'La 4.99$', category: 'hamburguesas', price: 4.99, offerPrice: null, stock: 30, featured: true,
