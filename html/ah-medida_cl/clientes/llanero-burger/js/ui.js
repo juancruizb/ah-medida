@@ -80,11 +80,12 @@ window.UI = (function () {
 
   /* ---------- Componentes ---------- */
   function priceHTML(p, big) {
+    if (p.price == null) return `<span class="font-semibold ${big ? 'text-2xl' : 'text-base'} text-mayo/60">No disponible</span>`; // sin precio por ahora
     const eff = API.effPrice(p);
     return `<span class="price ${big ? 'text-5xl md:text-6xl' : 'text-2xl'} text-gold">${money(eff)}</span>${eff < p.price ? `<span class="old">${money(p.price)}</span>` : ''}`;
   }
   function stockBadge(p) {
-    if (p.stock <= 0) return '<span class="badge badge-out">Agotado</span>';
+    if (p.stock <= 0) return '<span class="badge badge-out">No disponible</span>';
     if (p.stock <= 5) return `<span class="badge badge-low">Quedan ${p.stock}</span>`;
     return '';
   }
@@ -106,7 +107,7 @@ window.UI = (function () {
 
   // Línea de carrito con las opciones por defecto del producto
   function defaultLine(p, qty = 1) {
-    const o = { size: p.sizes.length ? (p.sizes.find(s => s.delta === 0) || p.sizes[0]).id : null, combo: p.combos.length ? p.combos[0].id : null, extras: [], adicionales: [] };
+    const o = { size: p.sizes.length ? (p.sizes.find(s => s.delta === 0) || p.sizes[0]).id : null, combo: p.combos.length ? p.combos[0].id : null, refresco: p.refrescos && p.refrescos.length ? p.refrescos[0].id : null, extras: [], adicionales: [] };
     return buildLine(p, o, qty);
   }
   function buildLine(p, o, qty, note = '') {
@@ -116,8 +117,9 @@ window.UI = (function () {
     const ex = o.extras.map(id => p.extras.find(e => e.id === id)).filter(Boolean);
     const ad = o.adicionales.map(id => p.adicionales.find(a => a.id === id)).filter(Boolean);
     ex.forEach(e => unit += e.price); ad.forEach(a => unit += a.price);
-    const label = [size && size.label, combo && combo.label, ...ex.map(e => e.label), ...ad.map(a => a.label)].filter(Boolean).join(' · ');
-    return { key: p.id + '|' + JSON.stringify([o.size, o.combo, [...o.extras].sort(), [...o.adicionales].sort(), note]), productId: p.id, name: p.name, image: p.images[0], unitPrice: API.round(Math.max(unit, 0)), qty, options: o, label, note };
+    const ref = (p.refrescos || []).find(r => r.id === o.refresco); // incluido, no suma al precio
+    const label = [size && size.label, combo && combo.label, ref && 'Refresco ' + ref.label, ...ex.map(e => e.label), ...ad.map(a => a.label)].filter(Boolean).join(' · ');
+    return { key: p.id + '|' + JSON.stringify([o.size, o.combo, o.refresco || null, [...o.extras].sort(), [...o.adicionales].sort(), note]), productId: p.id, name: p.name, image: p.images[0], unitPrice: API.round(Math.max(unit, 0)), qty, options: o, label, note };
   }
 
   /* ---------- Microinteracciones ---------- */

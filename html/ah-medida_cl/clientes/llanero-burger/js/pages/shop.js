@@ -96,11 +96,27 @@ Pages.product = {
     const group = (title, hint, body) => body ? `<fieldset class="grid gap-2"><legend class="font-bold mb-2">${title} <span class="font-normal text-sm text-mayo/50">${hint}</span></legend>${body}</fieldset>` : '';
     const inCart = UI.Cart.qtyOf(p.id);
     const available = Math.max(p.stock - inCart, 0);
+    // Productos con refresco incluido (p. ej. Pepito Navideño): "Hacer pedido" con la cantidad arriba,
+    // luego el sabor del refresco, en lugar de combos y adicionales
+    const refrescos = p.refrescos || [];
+    const qtyHTML = `<div class="qty" aria-label="Cantidad">
+            <button type="button" data-q="-1" aria-label="Quitar uno">−</button><output id="qty">1</output><button type="button" data-q="1" aria-label="Agregar uno">+</button>
+          </div>`;
     return `
-<section class="page-top wrap pb-16">
+${p.video ? `<div class="product-bg" aria-hidden="true"><video id="product-video" src="${esc(p.video)}" poster="${esc(p.images[0])}" muted loop playsinline preload="metadata"></video></div>` : ''}
+<section class="page-top wrap pb-16 relative z-10">
   <nav class="text-sm text-mayo/60 mb-6" aria-label="Ruta"><a href="#tienda" class="hover:text-gold">Tienda</a> / <span>${esc(cat ? cat.name : '')}</span></nav>
-  <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start">
-    <div class="lg:sticky lg:top-28">
+  <div class="grid gap-7 lg:gap-x-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start">
+    <!-- En el celular va primero el nombre y el precio, luego las fotos y luego las opciones;
+         en escritorio las fotos quedan a la izquierda ocupando las dos filas -->
+    <div class="lg:col-start-2 lg:row-start-1">
+      <p class="eyebrow">${esc(cat ? cat.name : '')}</p>
+      <h1 class="font-display uppercase leading-[.9] text-[clamp(48px,7vw,96px)] mt-2">${esc(p.name)}</h1>
+      <p class="mt-4 text-lg text-mayo/75">${esc(p.description)}</p>
+      <div class="mt-4">${UI.priceHTML(p, true)}</div>
+    </div>
+
+    <div class="lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:row-span-2">
       <div class="relative rounded-[28px] overflow-hidden bg-black aspect-[4/3.4] border border-line">
         <img id="main-img" src="${esc(p.images[0])}" alt="${esc(p.name)}" class="w-full h-full object-cover">
         <div class="absolute top-4 left-4 flex gap-2">${p.offerPrice != null ? '<span class="badge badge-offer">Oferta</span>' : ''}${UI.stockBadge(p)}</div>
@@ -110,13 +126,12 @@ Pages.product = {
       </div>` : ''}
     </div>
 
-    <form id="pform" class="grid gap-7" novalidate>
-      <div>
-        <p class="eyebrow">${esc(cat ? cat.name : '')}</p>
-        <h1 class="font-display uppercase leading-[.9] text-[clamp(48px,7vw,96px)] mt-2">${esc(p.name)}</h1>
-        <p class="mt-4 text-lg text-mayo/75">${esc(p.description)}</p>
-        <div class="mt-4">${UI.priceHTML(p, true)}</div>
-      </div>
+    <form id="pform" class="grid gap-7 lg:col-start-2 lg:row-start-2" novalidate>
+      ${refrescos.length ? `<fieldset class="grid gap-2"><legend class="font-bold mb-2">Hacer pedido</legend>
+        <div class="opt"><span class="font-semibold">${esc(p.name)}</span>${qtyHTML}</div>
+      </fieldset>
+      <hr class="border-line">
+      ${group('Refresco', 'incluido, elige el sabor', `<div class="grid grid-cols-2 gap-2" id="refrescos">${refrescos.map(r => `<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="refresco" value="${esc(r.id)}" required><span class="font-semibold">${esc(r.label)}</span></span></label>`).join('')}</div>`)}` : ''}
       ${group('Tamaño', 'elige uno', p.sizes.map(s => `<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="size" value="${esc(s.id)}" ${s.id === defSize ? 'checked' : ''}><span class="font-semibold">${esc(s.label)}</span></span><span class="text-sm text-mayo/60">${delta(s.delta)}</span></label>`).join(''))}
       ${group('Promociones y combos', 'elige uno', p.combos.map((c, i) => `<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="combo" value="${esc(c.id)}" ${i === 0 ? 'checked' : ''}><span><span class="font-semibold block">${esc(c.label)}</span>${c.desc ? `<span class="text-sm text-mayo/55">${esc(c.desc)}</span>` : ''}</span></span><span class="text-sm text-mayo/60 flex-none">${delta(c.delta)}</span></label>`).join(''))}
       ${group('Adicionales', 'sin costo, los que quieras', p.adicionales.length ? `<div class="grid sm:grid-cols-2 gap-2">${p.adicionales.map(a => `<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" name="adicionales" value="${esc(a.id)}"><span class="font-semibold">${esc(a.label)}</span></span><span class="text-sm text-mayo/60">${a.price ? '+' + money(a.price) : 'Gratis'}</span></label>`).join('')}</div>` : '')}
@@ -125,13 +140,11 @@ Pages.product = {
 
       <div class="panel p-5 grid gap-4">
         <div class="flex items-center justify-between gap-4 flex-wrap">
-          <div class="qty" aria-label="Cantidad">
-            <button type="button" data-q="-1" aria-label="Quitar uno">−</button><output id="qty">1</output><button type="button" data-q="1" aria-label="Agregar uno">+</button>
-          </div>
-          <div class="text-right"><p class="text-sm text-mayo/60">Total</p><p class="price text-4xl text-gold" id="total">—</p></div>
+          ${refrescos.length ? '' : qtyHTML}
+          <div class="${refrescos.length ? 'ml-auto ' : ''}text-right"><p class="text-sm text-mayo/60">Total</p><p class="price text-4xl text-gold" id="total">—</p></div>
         </div>
-        <p class="text-sm text-mayo/60" id="stock-note">${p.stock <= 0 ? 'Este producto está agotado.' : `Disponibles: ${available}${inCart ? ` (ya tienes ${inCart} en el carrito)` : ''}`}</p>
-        <button class="btn w-full" id="add" ${available <= 0 ? 'disabled' : ''}>${p.stock <= 0 ? 'Agotado' : available <= 0 ? 'Sin más stock disponible' : 'Agregar al carrito'}</button>
+        <p class="text-sm text-mayo/60" id="stock-note">${p.stock <= 0 ? 'No disponible por el momento.' : `Disponibles: ${available}${inCart ? ` (ya tienes ${inCart} en el carrito)` : ''}`}</p>
+        <button class="btn w-full" id="add" ${available <= 0 ? 'disabled' : ''}>${p.stock <= 0 ? 'No disponible' : available <= 0 ? 'Sin más stock disponible' : 'Agregar al carrito'}</button>
       </div>
     </form>
   </div>
@@ -143,12 +156,12 @@ ${related.length ? `<section class="wrap pb-24"><h2 class="font-display text-4xl
     let qty = 1;
     const opts = () => {
       const fd = new FormData(form);
-      return { size: fd.get('size'), combo: fd.get('combo'), extras: fd.getAll('extras'), adicionales: fd.getAll('adicionales') };
+      return { size: fd.get('size'), combo: fd.get('combo'), refresco: fd.get('refresco'), extras: fd.getAll('extras'), adicionales: fd.getAll('adicionales') };
     };
     const avail = () => Math.max(p.stock - UI.Cart.qtyOf(p.id), 0);
     const update = () => {
       const line = UI.buildLine(p, opts(), qty, form.note.value.trim());
-      const tot = UI.$('#total', el); const txt = UI.money(line.unitPrice * qty);
+      const tot = UI.$('#total', el); const txt = p.price == null ? '—' : UI.money(line.unitPrice * qty); // sin precio = no disponible
       if (tot.textContent !== txt) { tot.textContent = txt; if (!UI.reduced()) gsap.fromTo(tot, { y: -8, opacity: .3 }, { y: 0, opacity: 1, duration: .3 }); }
       UI.$('#qty', el).textContent = qty;
     };
@@ -161,6 +174,11 @@ ${related.length ? `<section class="wrap pb-24"><h2 class="font-display text-4xl
     }));
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if ((p.refrescos || []).length && !opts().refresco) {
+        UI.toast('Elige el sabor del refresco.', 'err');
+        UI.$('#refrescos input', el).focus();
+        return;
+      }
       try {
         UI.Cart.add(UI.buildLine(p, opts(), qty, form.note.value.trim()), p.stock);
         UI.toast(`${qty} × ${p.name} agregado al carrito`); UI.bumpCart();
@@ -172,6 +190,12 @@ ${related.length ? `<section class="wrap pb-24"><h2 class="font-display text-4xl
         if (a <= 0) { btn.disabled = true; btn.textContent = 'Sin más stock disponible'; }
       } catch (err) { UI.toast(err.message, 'err'); }
     });
+    // Video de fondo a la derecha (si el producto tiene): sin sonido y en bucle; con "reducir movimiento" queda la portada
+    const video = UI.$('#product-video', el);
+    if (video) {
+      video.muted = true; // el atributo no siempre basta cuando el HTML se inserta por JS
+      if (!UI.reduced()) video.play().catch(() => {}); // si el navegador lo bloquea, queda la portada
+    }
     UI.$$('.thumb', el).forEach(t => t.addEventListener('click', () => {
       const img = UI.$('#main-img', el);
       UI.$$('.thumb', el).forEach(x => x.setAttribute('aria-current', x === t));

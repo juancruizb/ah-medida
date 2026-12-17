@@ -6,7 +6,7 @@
    Los datos viven en localStorage (clave DB_KEY) y se siembran con SEED.
    ===================================================================== */
 window.API = (function () {
-  const DB_KEY = 'llb_db_v10';
+  const DB_KEY = 'llb_db_v13';
   const TOKEN_KEY = 'llb_token';
   const LATENCY = 180;
   const mem = {};
@@ -71,7 +71,7 @@ window.API = (function () {
     ['GET', '/api/products/', (ctx) => {
       const q = ctx.query; let list = db.products.slice();
       if (q.category) list = list.filter(p => p.category === q.category);
-      if (q.offer === '1') list = list.filter(p => p.offerPrice != null);
+      if (q.offer === '1') list = list.filter(p => p.offerPrice != null || p.category === 'promociones'); // "Ofertas" = rebajas + promociones
       if (q.featured === '1') list = list.filter(p => p.featured);
       if (q.min) list = list.filter(p => effPrice(p) >= Number(q.min));
       if (q.max) list = list.filter(p => effPrice(p) <= Number(q.max));
@@ -141,7 +141,10 @@ window.API = (function () {
         const combo = p.combos.find(c => c.id === o.combo); if (combo) unit += combo.delta;
         (o.extras || []).forEach(id => { const e = p.extras.find(e => e.id === id); if (e) unit += e.price; });
         (o.adicionales || []).forEach(id => { const a = p.adicionales.find(a => a.id === id); if (a) unit += a.price; });
-        const label = [size && size.label, combo && combo.label, ...(o.extras || []).map(id => (p.extras.find(e => e.id === id) || {}).label), ...(o.adicionales || []).map(id => (p.adicionales.find(a => a.id === id) || {}).label)].filter(Boolean).join(' · ');
+        const refs = p.refrescos || [];
+        const ref = refs.find(r => r.id === o.refresco); // incluido, no suma al precio
+        if (refs.length && !ref) fail(400, `Elige el sabor del refresco para ${p.name}.`);
+        const label = [size && size.label, combo && combo.label, ref && 'Refresco ' + ref.label, ...(o.extras || []).map(id => (p.extras.find(e => e.id === id) || {}).label), ...(o.adicionales || []).map(id => (p.adicionales.find(a => a.id === id) || {}).label)].filter(Boolean).join(' · ');
         return { productId: p.id, name: p.name, image: p.images[0], qty: Number(it.qty), unitPrice: round(Math.max(unit, 0)), options: label, note: it.note || '' };
       });
       for (const [pid, q] of Object.entries(need)) db.products.find(p => p.id === +pid).stock -= q;

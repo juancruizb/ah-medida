@@ -136,6 +136,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;heigh
 .thumb:hover{transform:translateY(-2px)}
 .thumb[aria-current=true]{border-color:var(--gold)}
 .thumb img{width:100%;height:100%;object-fit:cover}
+/* Video de fondo en la página de producto: mitad derecha, detrás del nombre y las opciones */
+.product-bg{position:absolute;top:0;right:0;width:100%;height:100svh;overflow:hidden;pointer-events:none;z-index:0}
+.product-bg video{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.product-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 0%,rgba(11,11,12,.75) 45%,rgba(11,11,12,.55) 100%)}
+@media(min-width:1024px){.product-bg{width:50%}.product-bg::after{background:linear-gradient(90deg,var(--ink) 0%,rgba(11,11,12,.68) 30%,rgba(11,11,12,.5) 100%),linear-gradient(0deg,var(--ink) 0%,transparent 30%)}}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--coal);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
 .opt:hover{border-color:#4a4a52}
 .opt:active{transform:scale(.99)}
@@ -195,3 +200,4 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:18px;heigh
 @media(min-width:768px){.spin-sec.static .spin-stage{grid-template-columns:1fr 1fr}.spin-sec.static .spin-head,.spin-sec.static .spin-dish{grid-column:1/-1}}
 
 }
+.view{position:relative}
